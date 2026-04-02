@@ -162,7 +162,7 @@ function ResumeDoc({data:d}) {
   const link={color:'#1a3a6a',fontWeight:700,fontSize:9.5};
   const meta={fontSize:9.5,color:'#2d4270',fontWeight:700};
   return (
-    <div id="resume-doc" style={{width:'100%',background:'#fff',fontFamily:"'Georgia','Times New Roman',serif",color:'#0f172a',padding:'28px 32px',lineHeight:1.55}}>
+    <div id="resume-doc" style={{width:'100%',maxWidth:794,margin:'0 auto',boxSizing:'border-box',background:'#fff',fontFamily:"'Georgia','Times New Roman',serif",color:'#0f172a',padding:'28px 32px',lineHeight:1.55}}>
       {/* Header */}
       <div style={{textAlign:'center',marginBottom:10}}>
         <div style={{fontSize:24,fontWeight:900,letterSpacing:'-0.03em',color:'#0a0f28',marginBottom:5,fontFamily:"'Playfair Display',Georgia,serif"}}>
@@ -308,7 +308,13 @@ export default function App() {
     const w=window.open('','_blank');
     w.document.write(`<!DOCTYPE html><html><head><title>${data.contact.name||'Resume'}</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
-    <style>body{margin:0;background:#fff;} @page{size:A4;margin:0;} @media print{body{-webkit-print-color-adjust:exact;}}</style>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { margin:0; padding:0; width:100%; background:#fff; }
+      #resume-doc { width:100%; max-width:794px; margin:0 auto; padding:28px 32px; box-sizing:border-box; }
+      @page { size:A4; margin:0; }
+      @media print { body{-webkit-print-color-adjust:exact;} }
+    </style>
     </head><body>${el.outerHTML}</body></html>`);
     w.document.close(); setTimeout(()=>w.print(),600);
   };
