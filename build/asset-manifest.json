@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/ats-resume-builder/static/css/main.b1f179e9.css",
+    "main.js": "/ats-resume-builder/static/js/main.231f6a64.js",
+    "index.html": "/ats-resume-builder/index.html",
+    "main.b1f179e9.css.map": "/ats-resume-builder/static/css/main.b1f179e9.css.map",
+    "main.231f6a64.js.map": "/ats-resume-builder/static/js/main.231f6a64.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.b1f179e9.css",
+    "static/js/main.231f6a64.js"
+  ]
+}
