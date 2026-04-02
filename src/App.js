@@ -106,13 +106,14 @@ function calcScore(d, tmpl) {
 function Lbl({children}) {
   return <div style={{fontSize:11,fontWeight:700,color:'var(--text3)',textTransform:'uppercase',letterSpacing:'0.08em',marginBottom:6}}>{children}</div>;
 }
-function Fld({label,value,onChange,placeholder,multiline,rows=3,style={}}) {
+function Fld({label,value,onChange,placeholder,multiline,rows=3,style={},type='text',inputMode,pattern,autoComplete}) {
   return (
     <div style={{marginBottom:13}}>
       {label && <Lbl>{label}</Lbl>}
       {multiline
         ? <textarea value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} rows={rows} style={style}/>
-        : <input value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} style={style}/>}
+        : <input type={type} inputMode={inputMode} pattern={pattern} autoComplete={autoComplete}
+            value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} style={style}/>}
     </div>
   );
 }
@@ -275,8 +276,19 @@ const mkD=()=>({
   certifications:[{name:'',issuer:'',year:''}],
 });
 
+const normalizeText = v => String(v)
+  .replace(/[\u0000-\u001F\u007F]/g, '')
+  .replace(/[\u{1F300}-\u{1F5FF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}\u{1F700}-\u{1F77F}\u{1F780}-\u{1F7FF}\u{1F800}-\u{1F8FF}\u{1F900}-\u{1F9FF}\u{1FA00}-\u{1FA6F}\u{1FA70}-\u{1FAFF}]/gu, '');
+
+const normalizePhone = v => String(v).replace(/[^0-9+()\-.\s]/g, '').slice(0,30);
+
+const sanitizeInput = (path, value) => {
+  const text = normalizeText(value);
+  return path === 'contact.phone' ? normalizePhone(text) : text;
+};
+
 /* ── APP ─────────────────────────────────────────────────────────── */
-export default function App() {
+export default function App () {
   const [step,setStep]=useState('role');
   const [role,setRole]=useState(null);
   const [customRole,setCustomRole]=useState('');
@@ -294,13 +306,13 @@ export default function App() {
       const n=JSON.parse(JSON.stringify(prev));
       const keys=path.split('.');
       let o=n; for(let i=0;i<keys.length-1;i++) o=o[keys[i]];
-      o[keys[keys.length-1]]=val; return n;
+      o[keys[keys.length-1]]=sanitizeInput(path,val); return n;
     });
   },[]);
   const addItem=(s,t)=>setData(p=>({...p,[s]:[...p[s],t]}));
   const remItem=(s,i)=>setData(p=>({...p,[s]:p[s].filter((_,j)=>j!==i)}));
-  const setArr=(s,i,f,v)=>setData(p=>{const n=JSON.parse(JSON.stringify(p));n[s][i][f]=v;return n;});
-  const setBullet=(ei,bi,v)=>setData(p=>{const n=JSON.parse(JSON.stringify(p));n.experience[ei].bullets[bi]=v;return n;});
+  const setArr=(s,i,f,v)=>setData(p=>{const n=JSON.parse(JSON.stringify(p));n[s][i][f]=normalizeText(v);return n;});
+  const setBullet=(ei,bi,v)=>setData(p=>{const n=JSON.parse(JSON.stringify(p));n.experience[ei].bullets[bi]=normalizeText(v);return n;});
 
   const doPrint=()=>{
     const el=document.getElementById('resume-doc');
@@ -457,12 +469,12 @@ export default function App() {
               <Card>
                 <Fld label="Full name" value={data.contact.name} onChange={v=>set('contact.name',v)} placeholder="Sachin Tendulkar"/>
                 <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:10}}>
-                  <Fld label="Email" value={data.contact.email} onChange={v=>set('contact.email',v)} placeholder="sachin@email.com"/>
-                  <Fld label="Phone" value={data.contact.phone} onChange={v=>set('contact.phone',v)} placeholder="+91 555 0123"/>
+                  <Fld label="Email" value={data.contact.email} onChange={v=>set('contact.email',v)} placeholder="sachin@email.com" type="email" inputMode="email" autoComplete="email"/>
+                  <Fld label="Phone" value={data.contact.phone} onChange={v=>set('contact.phone',v)} placeholder="+91 555 0123" type="tel" inputMode="tel" pattern="[0-9+()\-\.\s]*"/>
                   <Fld label="Location" value={data.contact.location} onChange={v=>set('contact.location',v)} placeholder="city, state"/>
-                  <Fld label="LinkedIn" value={data.contact.linkedin} onChange={v=>set('contact.linkedin',v)} placeholder="linkedin.com/in/sachin"/>
-                  <Fld label="GitHub" value={data.contact.github} onChange={v=>set('contact.github',v)} placeholder="github.com/sachin"/>
-                  <Fld label="Portfolio" value={data.contact.portfolio} onChange={v=>set('contact.portfolio',v)} placeholder="sachin.dev"/>
+                  <Fld label="LinkedIn" value={data.contact.linkedin} onChange={v=>set('contact.linkedin',v)} placeholder="https://linkedin.com/in/sachin" type="url" autoComplete="url"/>
+                  <Fld label="GitHub" value={data.contact.github} onChange={v=>set('contact.github',v)} placeholder="https://github.com/sachin" type="url" autoComplete="url"/>
+                  <Fld label="Portfolio" value={data.contact.portfolio} onChange={v=>set('contact.portfolio',v)} placeholder="https://your.site" type="url" autoComplete="url"/>
                 </div>
               </Card>
             </div>
