@@ -449,14 +449,14 @@ export default function App() {
               <h2 style={{fontSize:19,fontWeight:800,marginBottom:4}}>Contact Info</h2>
               <p style={{fontSize:13,color:'var(--text2)',marginBottom:16}}>Appears at the top of your resume.</p>
               <Card>
-                <Fld label="Full name" value={data.contact.name} onChange={v=>set('contact.name',v)} placeholder="Jane Smith"/>
+                <Fld label="Full name" value={data.contact.name} onChange={v=>set('contact.name',v)} placeholder="Sachin Tendulkar"/>
                 <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:10}}>
-                  <Fld label="Email" value={data.contact.email} onChange={v=>set('contact.email',v)} placeholder="jane@email.com"/>
-                  <Fld label="Phone" value={data.contact.phone} onChange={v=>set('contact.phone',v)} placeholder="+1 555 0123"/>
-                  <Fld label="Location" value={data.contact.location} onChange={v=>set('contact.location',v)} placeholder="New York, NY"/>
-                  <Fld label="LinkedIn" value={data.contact.linkedin} onChange={v=>set('contact.linkedin',v)} placeholder="linkedin.com/in/jane"/>
-                  <Fld label="GitHub" value={data.contact.github} onChange={v=>set('contact.github',v)} placeholder="github.com/jane"/>
-                  <Fld label="Portfolio" value={data.contact.portfolio} onChange={v=>set('contact.portfolio',v)} placeholder="jane.dev"/>
+                  <Fld label="Email" value={data.contact.email} onChange={v=>set('contact.email',v)} placeholder="sachin@email.com"/>
+                  <Fld label="Phone" value={data.contact.phone} onChange={v=>set('contact.phone',v)} placeholder="+91 555 0123"/>
+                  <Fld label="Location" value={data.contact.location} onChange={v=>set('contact.location',v)} placeholder="city, state"/>
+                  <Fld label="LinkedIn" value={data.contact.linkedin} onChange={v=>set('contact.linkedin',v)} placeholder="linkedin.com/in/sachin"/>
+                  <Fld label="GitHub" value={data.contact.github} onChange={v=>set('contact.github',v)} placeholder="github.com/sachin"/>
+                  <Fld label="Portfolio" value={data.contact.portfolio} onChange={v=>set('contact.portfolio',v)} placeholder="sachin.dev"/>
                 </div>
               </Card>
             </div>
